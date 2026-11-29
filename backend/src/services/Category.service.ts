@@ -23,7 +23,9 @@ export class CategoryService {
             throw new HttpError(409, "La categoría ya existe");
         }
 
-        const category = await CategoryRepository.addCategory(data)
+        const category = await CategoryRepository.addCategory({
+            name: data.name
+        })
 
         return category
     }

@@ -15,7 +15,7 @@ export class AuthService {
         const pwd = await bcrypt.hash(data.password, 10);
 
         await AuthRepository.register({
-            ...data,
+            username: data.username,
             password: pwd
         })
     }

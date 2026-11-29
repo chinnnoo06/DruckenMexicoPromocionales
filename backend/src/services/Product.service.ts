@@ -173,9 +173,17 @@ export class ProductService {
             const { colors, generalImage } = applyUploadedFiles(data, files)
 
             const product = await ProductRepository.addProduct({
-                ...data,
+                name: data.name,
+                key: data.key,
+                description: data.description,
                 colors,
                 generalImage,
+                printingTechnique: data.printingTechnique,
+                material: data.material,
+                measures: data.measures,
+                printingMeasures: data.printingMeasures,
+                category: data.category,
+                minQuantity: data.minQuantity,
                 span: randomSpanOption()
             })
 
@@ -194,9 +202,17 @@ export class ProductService {
             const { colors, generalImage } = applyUploadedFiles(data, files)
 
             product.set({
-                ...data,
+                name: data.name,
+                key: data.key,
+                description: data.description,
                 colors,
                 generalImage,
+                printingTechnique: data.printingTechnique,
+                material: data.material,
+                measures: data.measures,
+                printingMeasures: data.printingMeasures,
+                category: data.category,
+                minQuantity: data.minQuantity,
                 span: randomSpanOption()
             });
 
